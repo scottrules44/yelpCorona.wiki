@@ -1,5 +1,7 @@
 Welcome to the yelpCorona wiki!
+
 Basics: 
+
 yelp.init("Consumer Key", "Consumer Secret", "Token", "Token Secret")
 yelp.search({term= "food", location= "San Francisco"}, lis)
 The search table (yelp.search(### {term= "food", location= "San Francisco"}, lis)) can contain all the following (must include location of some sort) 
