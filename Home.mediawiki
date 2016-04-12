@@ -4,6 +4,40 @@ Basics:
 
 yelp.init("Consumer Key", "Consumer Secret", "Token", "Token Secret")
 
-yelp.search({term= "food", location= "San Francisco"}, lis)
+-- all this info can be found in yelp dev page under (https://www.yelp.com/developers/manage_api_keys)
 
-The search table (yelp.search(### {term= "food", location= "San Francisco"}, lis)) can contain all the following (must include location of some sort) 
+yelp.search({term= "food", location= "San Francisco"}, listener)
+
+The search table ({term= "food", location= "San Francisco"} this part) can contain all the following (must include location of some sort) 
+
+--term(search word)
+
+--limit(how many we want)
+
+--offset( the list of returned business results by this amount)
+
+--sort(0=Best matched (default), 1=Distance, 2=Highest Rated)
+
+--category_filter( see list https://www.yelp.com/developers/documentation/v2/all_category_list )
+
+--radius_filter( meter around area, you may get an error if larger than 4000 meter or 25 miles)
+
+--deals_filter(Whether to exclusively search for businesses with deals)
+
+--location (address, neighborhood, city, state or zip, optional country)
+
+--cll ( all one word no spaces, but commas separating ("11.99,11.99") of latitude and longitude )
+
+--bounds ( all one word no spaces, but commas separating of sw_latitude, sw_longitude, ne_latitude, and ne_longitude )
+
+--ll  (all one word no spaces, but commas separating latitude,longitude,accuracy,altitude,altitude_accuracy)
+
+-- for more detail vist https://www.yelp.com/developers/documentation/v2/search_api , but there are all the params supported (which is all of them at this time)
+
+-- listener(function) returns all in one table for example if (function listener(event)) then it is event.status , event.response
+
+event.response = returns a table with all the data which can be found at https://www.yelp.com/developers/documentation/v2/search_api
+
+event.status = network status
+
+Enjoy yelping
